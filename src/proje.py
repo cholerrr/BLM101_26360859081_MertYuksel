@@ -62,19 +62,19 @@ if __name__ == "__main__":
     try:
         secim = input("Seçiminiz (1-3): ").strip()
         if secim not in ("1", "2", "3"):
-            print("Hata: Lütfen 1-3 arasında bir seçim yapın.")
+            print("Hata: Lütfen 1-3 arasında bir seçim giriniz.")
         else:
             genislik = int(input("Görsel genişliği (piksel): "))
             yukseklik = int(input("Görsel yüksekliği (piksel): "))
 
             if genislik <= 0 or yukseklik <= 0:
-                print("Hata: Genişlik ve yükseklik 0'dan büyük olmalı.")
+                print("Hata: Lütfen 0'dan büyük genişlik ve yükseklik değerleri giriniz.")
             elif secim == "1":
                 renk1 = tuple(map(int, input("1. Kare Rengi (R G B, 0-255): ").replace(",", " ").split()))
                 renk2 = tuple(map(int, input("2. Kare Rengi (R G B, 0-255): ").replace(",", " ").split()))
                 kare_boyutu = int(input("Kare boyutu (piksel): "))
                 if not renkler_gecerli_mi([renk1, renk2]) or kare_boyutu <= 0:
-                    print("Hata: Renkler 0-255 arası 3 tam sayı, kare boyutu 0'dan büyük olmalı.")
+                    print("Hata: Lütfen 0-255 arası 3 tam sayı renk ve 0'dan büyük kare boyutu giriniz.")
                 else:
                     pikseller = satranc_tahtasi(genislik, yukseklik, renk1, renk2, kare_boyutu)
                     ppm_yaz("satranc_tahtasi.ppm", pikseller, genislik, yukseklik)
@@ -82,15 +82,15 @@ if __name__ == "__main__":
 
             elif secim == "2":
                 serit_sayisi = int(input("Şerit (renk) sayısı: "))
-                if serit_sayisi <= 0:
-                    print("Hata: Şerit sayısı 0'dan büyük olmalıdır.")
+                if serit_sayisi <= 0 or serit_sayisi > yukseklik:
+                    print("Hata: Lütfen 0'dan büyük ve yükseklikten fazla olmayan bir şerit sayısı giriniz.")
                 else:
                     renkler = [
                         tuple(map(int, input(f"{i + 1}. Şerit Rengi (R G B, 0-255): ").replace(",", " ").split()))
                         for i in range(serit_sayisi)
                     ]
                     if not renkler_gecerli_mi(renkler):
-                        print("Hata: Tüm renkler 0-255 aralığında 3 tam sayı olmalıdır.")
+                        print("Hata: Lütfen tüm renkler için 0-255 aralığında 3 tam sayı giriniz.")
                     else:
                         pikseller = bayrak_deseni(genislik, yukseklik, renkler)
                         ppm_yaz("bayrak_deseni.ppm", pikseller, genislik, yukseklik)
@@ -100,11 +100,11 @@ if __name__ == "__main__":
                 renk1 = tuple(map(int, input("Başlangıç Rengi (R G B, 0-255): ").replace(",", " ").split()))
                 renk2 = tuple(map(int, input("Bitiş Rengi (R G B, 0-255): ").replace(",", " ").split()))
                 if not renkler_gecerli_mi([renk1, renk2]):
-                    print("Hata: Renkler 0-255 aralığında 3 tam sayı olmalıdır.")
+                    print("Hata: Lütfen renkler için 0-255 aralığında 3 tam sayı giriniz.")
                 else:
                     pikseller = gradyan_deseni(genislik, yukseklik, renk1, renk2)
                     ppm_yaz("gradyan_deseni.ppm", pikseller, genislik, yukseklik)
                     print(f"Başarılı! 'gradyan_deseni.ppm' ({genislik}x{yukseklik}) oluşturuldu.")
 
     except ValueError:
-        print("Hata: Lütfen geçerli bir tam sayı giriniz!")
+        print("Hata: Lütfen geçerli bir tam sayı giriniz.")

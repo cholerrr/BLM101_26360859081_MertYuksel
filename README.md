@@ -18,11 +18,17 @@ Bu program, harici bir görsel kütüphanesi kullanmadan yalnızca Python'ın do
 - Renkli bayrak / yatay çizgili desen (bayrak_deseni.ppm)
 - İki renk arası gradyan / geçiş deseni (gradyan_deseni.ppm)
 
-Oluşturulan .ppm dosyaları metin tabanlıdır resim görüntüleyicilerle açıldığında belirlenen desen renkli bir görsel olarak görünür.
+Oluşturulan .ppm dosyaları metin tabanlıdır ve standart resim görüntüleyicilerle açıldığında belirlenen desen renkli bir görsel olarak görünür.
 
 ## Kurulum ve Çalıştırma
 
-Program için ek bir kütüphane gerekmez, Python 3.8 veya üzeri yeterlidir. 
+Program için ek bir kütüphane gerekmez, Python 3.8 veya üzeri yeterlidir. Çalıştırmak için proje ana dizininde terminali açıp aşağıdaki komutu yazmanız yeterlidir:
+
+```bash
+python src/proje.py
+```
+
+Program çalıştırıldığında sizden desen seçimini, görsel boyutlarını ve RGB değerlerini ister. İşlem bittiğinde seçilen desene göre satranc_tahtasi.ppm, bayrak_deseni.ppm veya gradyan_deseni.ppm dosyası komutu çalıştırdığınız klasörde oluşturulur.
 
 ## Proje ve Algoritma Açıklaması
 
