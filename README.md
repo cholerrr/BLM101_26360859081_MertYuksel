@@ -18,15 +18,11 @@ Bu program, harici bir görsel kütüphanesi kullanmadan yalnızca Python'ın do
 - Renkli bayrak / yatay çizgili desen (bayrak_deseni.ppm)
 - İki renk arası gradyan / geçiş deseni (gradyan_deseni.ppm)
 
-Oluşturulan .ppm dosyaları metin tabanlıdır ve standart resim görüntüleyicilerle açıldığında belirlenen desen renkli bir görsel olarak görünür.
+Oluşturulan .ppm dosyaları metin tabanlıdır resim görüntüleyicilerle açıldığında belirlenen desen renkli bir görsel olarak görünür.
 
 ## Kurulum ve Çalıştırma
 
-Program için ek bir kütüphane gerekmez, Python 3.8 veya üzeri yeterlidir. Çalıştırmak için ana dizinde şu komutu kullanabilirsiniz:
-
-```bash
-python src/proje.py
-```
+Program için ek bir kütüphane gerekmez, Python 3.8 veya üzeri yeterlidir. 
 
 ## Proje ve Algoritma Açıklaması
 
@@ -37,16 +33,6 @@ Kodun tamamı src/proje.py dosyasında yer alır. Renkler kullanıcıdan tuple(m
 - bayrak_deseni(genislik, yukseklik, renkler): Görselin yüksekliğini girilen renk sayısına göre eşit yatay şeritlere böler. Her satır için (y * serit_sayisi) // yukseklik hesabıyla ilgili şeridin rengini belirler.
 - gradyan_deseni(genislik, yukseklik, renk1, renk2): Soldan sağa doğru 0.0 ile 1.0 arasında değişen bir t oranı hesaplar. Kırmızı, yeşil ve mavi kanallarını ayrı ayrı r1 + (r2 - r1) * t formülüyle karıştırarak yumuşak geçiş oluşturur.
 - ppm_yaz(dosya_adi, pikseller, genislik, yukseklik): Dosyanın başına P3 format belirtecini, genişlik-yükseklik bilgisini ve maksimum renk değeri olan 255 sayısını yazar. Ardından matristeki her pikselin R G B değerlerini satır satır dosyaya kaydeder.
-
-Örnek P3 PPM dosya yapısı:
-
-```text
-P3
-3 2
-255
-255 0 0  0 255 0  0 0 255
-255 255 0  255 255 255  0 0 0
-```
 
 ## Dosya Yapısı
 
